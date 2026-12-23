@@ -1,0 +1,21 @@
+:root{
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--space-11:160px;
+--gutter:150px;
+--header-h:120px;
+--footer-h:300px;
+--hud-corner:43px;
+--hud-stroke:1.2px;
+--line-hair-w:.5px;
+--field-h:88px;
+--button-h:52px;
+--radius-0:0;--radius-pill:999px;
+--glow-cyan:0 0 18px rgba(111,231,244,.55),0 0 2px rgba(111,231,244,.9);
+--glow-soft:0 0 40px rgba(111,231,244,.18);
+--halo-planet:radial-gradient(60% 40% at 50% 38%,rgba(230,244,245,.55),rgba(111,160,200,.18) 45%,transparent 70%);
+--ease-orbit:cubic-bezier(.22,.61,.36,1);
+--ease-drift:cubic-bezier(.45,0,.55,1);
+--dur-fast:160ms;
+--dur-base:320ms;
+--dur-slow:700ms;
+--dur-orbit:60s;
+}

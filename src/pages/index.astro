@@ -1,0 +1,115 @@
+---
+import "../styles/global.css";
+import App from "../landing/App.jsx";
+import { ORBITA } from "../landing/data.js";
+import sonidoBoton from "../landing/sonido-boton.js?raw";
+const DS = "/_ds/orbita";
+const { CASES, SERVICES, APPROACH, PHASES, TECH, METRICS, NAV, NAV_IDS, CLIENTS, fmtStat } = ORBITA;
+
+const title = "Órbita Growth — Creamos el universo de tu marca";
+const description = "Agencia de Growth y Performance Marketing: estrategia, datos y tecnología para impulsar tu crecimiento. Meta y Google Ads, CRM, automatización y experimentación en todo el funnel.";
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Órbita Growth",
+  description,
+  image: abs("/og.jpg"),
+  ...(Astro.site && { url: Astro.site.href, logo: abs("/assets/logo/orbita-final-navy.webp") }),
+  parentOrganization: { "@type": "Organization", name: "Bgroop", url: "https://bgroop.com/" },
+  makesOffer: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.short } })),
+};
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#040D0F">
+{Astro.site && <link rel="canonical" href={Astro.site.href}>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Órbita Growth">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={abs("/og.jpg")}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{Astro.site && <meta property="og:url" content={Astro.site.href}>}
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script><link rel="stylesheet" href={`${DS}/tokens/fonts.css`}>
+<link rel="stylesheet" href={`${DS}/tokens/colors.css`}>
+<link rel="stylesheet" href={`${DS}/tokens/typography.css`}>
+<link rel="stylesheet" href={`${DS}/tokens/spacing.css`}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&family=Space+Mono:wght@400;700&display=swap">
+<script is:inline set:html={sonidoBoton + "\nwindow.SonidoBoton.mute(true);"}></script>
+</head>
+<body>
+<form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="nombre"><input name="email" type="email"><input name="empresa"><input name="foco"><textarea name="mensaje"></textarea>
+</form>
+<div id="app-root"><App client:only="react">
+  <div slot="fallback" class="sr-only">
+    <header><nav>{NAV.map((n, i) => <a href={`#${NAV_IDS[i]}`}>{n} </a>)}</nav></header>
+    <main>
+      <section id="inicio">
+        <h1>Ponemos tu negocio en órbita.</h1>
+        <p>Estrategia, datos y tecnología para impulsar tu crecimiento.</p>
+      </section>
+      <section id="que-hacemos">
+        <h2>Servicios en órbita</h2>
+        {SERVICES.map((s) => (
+          <article>
+            <h3>{s.name}</h3>
+            <p>{s.tag}. {s.short}</p>
+            <p>{s.context}</p>
+            <p>{s.includesIntro}</p>
+            <ul>{s.includes.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </section>
+      <section id="portafolio">
+        <h2>Casos de éxito</h2>
+        {CASES.map((c) => (
+          <article>
+            <h3>{c.name}</h3>
+            <p>{c.intro}</p>
+            <ul>{c.stats.map((s) => <li>{fmtStat(s)} {s.label}{s.sub && ` (${s.sub})`}</li>)}</ul>
+          </article>
+        ))}
+      </section>
+      <section id="enfoque">
+        <h2>Enfoque y metodología</h2>
+        <p>{APPROACH}</p>
+        {PHASES.map((p) => (
+          <article>
+            <h3>{p.n} · {p.name}: {p.eyebrow}</h3>
+            <p>{p.intro}</p>
+            <p>{p.text}</p>
+          </article>
+        ))}
+        <h3>Tecnología que conecta tu estrategia.</h3>
+        <p>{TECH}</p>
+        <h3>Medimos lo que mueve tu negocio.</h3>
+        <p>{METRICS}</p>
+      </section>
+      <section id="clientes">
+        <h2>Confiaron en nuestro viaje</h2>
+        <ul>{CLIENTS.map(([n]) => <li>{n}</li>)}</ul>
+      </section>
+      <section id="hablemos">
+        <h2>Establezcamos contacto</h2>
+        <p>¿Creamos el universo de tu marca? Escríbenos.</p>
+      </section>
+    </main>
+    <footer><a href="https://bgroop.com/">by: Bgroop</a> · <a href="https://bfloow.com/">bfloow</a> · <a href="https://bigtoria.cl/">Bigtoria</a></footer>
+  </div>
+</App></div>
+</body>
+</html>

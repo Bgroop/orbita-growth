@@ -1,0 +1,36 @@
+:root{
+--font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+--font-body:"Olive Display","Space Grotesk",ui-sans-serif,sans-serif;
+--font-mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+--weight-light:300;--weight-regular:400;--weight-medium:500;
+
+--track-orbit:.24em;
+--track-wide:.28em;
+--track-meta:.1em;
+--track-none:0;
+
+--fs-hero-xl:121px;
+--fs-display:45px;
+--fs-title:40px;
+--fs-tagline:32px;
+--fs-lead:26px;
+--fs-tab:20px;
+--fs-label:19px;
+--fs-button:18.5px;
+--fs-body:17.75px;
+--fs-meta:18px;
+--fs-micro:12px;
+
+--lh-tight:1;
+--lh-title:1.2;
+--lh-lead:1.22;
+--lh-body:1.79;
+--lh-meta:1.44;
+
+--type-tagline:var(--weight-light) var(--fs-tagline)/var(--lh-title) var(--font-display);
+--type-title:var(--weight-light) var(--fs-title)/var(--lh-title) var(--font-display);
+--type-body:var(--weight-medium) var(--fs-body)/var(--lh-body) var(--font-body);
+--type-lead:var(--weight-light) var(--fs-lead)/var(--lh-lead) var(--font-display);
+--type-data:var(--weight-regular) 14px/1.4 var(--font-mono);
+}
